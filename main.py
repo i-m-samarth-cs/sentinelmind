@@ -7,11 +7,15 @@ from app.api.server import app, socketio
 from app.utils.config import config
 
 if __name__ == "__main__":
+    # Use PORT from environment (for Render/Heroku) or fallback to config
+    port = int(os.getenv("PORT", config.PORT))
+    host = os.getenv("HOST", config.HOST)
+    
     print("")
     print("  =========================================")
     print("   SentinelMind Vision Agent")
-    print(f"   http://localhost:{config.PORT}")
+    print(f"   http://{host}:{port}")
     print("  =========================================")
     print("")
-    socketio.run(app, host=config.HOST, port=config.PORT,
+    socketio.run(app, host=host, port=port,
                  debug=False, allow_unsafe_werkzeug=True)
